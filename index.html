@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INA AIRLINES - Flight To Dream</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+overflow:hidden;
+height:100vh;
+background:linear-gradient(180deg,#8ed8ff,#eef9ff);
+color:#222;
+}
+
+/* 상단 */
+
+.topbar{
+position:fixed;
+top:15px;
+left:50%;
+transform:translateX(-50%);
+padding:15px 25px;
+background:rgba(255,255,255,.85);
+backdrop-filter:blur(10px);
+border-radius:20px;
+font-weight:bold;
+z-index:100;
+}
+
+/* 창문 */
+
+.skyWindow{
+
+position:absolute;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+
+width:75%;
+height:240px;
+
+border-radius:40px;
+border:12px solid #ddd;
+
+overflow:hidden;
+
+background:
+linear-gradient(
+180deg,
+#6ed4ff,
+#dff8ff
+);
+
+box-shadow:
+0 10px 30px rgba(0,0,0,.15);
+
+}
+
+.sun{
+position:absolute;
+right:60px;
+top:30px;
+width:70px;
+height:70px;
+background:#ffd84d;
+border-radius:50%;
+box-shadow:0 0 40px #ffd84d;
+}
+
+.cloud{
+position:absolute;
+font-size:55px;
+animation:cloudMove linear infinite;
+}
+
+.c1{
+top:40px;
+animation-duration:25s;
+}
+
+.c2{
+top:120px;
+animation-duration:35s;
+}
+
+.c3{
+top:70px;
+animation-duration:20s;
+}
+
+@keyframes cloudMove{
+from{
+left:-200px;
+}
+to{
+left:120%;
+}
+}
+
+.outsidePlane{
+position:absolute;
+top:100px;
+font-size:55px;
+animation:planeMove 15s linear infinite;
+}
+
+@keyframes planeMove{
+from{
+left:-150px;
+}
+to{
+left:120%;
+}
+}
+
+/* 기내 */
+
+.aircraft{
+
+position:absolute;
+top:290px;
+left:50%;
+transform:translateX(-50%);
+
+width:90%;
+height:260px;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+}
+
+.seats{
+
+display:flex;
+flex-direction:column;
+gap:20px;
+
+}
+
+.seat{
+
+font-size:42px;
+
+padding:10px;
+
+background:rgba(255,255,255,.7);
+
+border-radius:20px;
+
+}
+
+.aisle{
+
+width:45%;
+
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:20px;
+
+}
+
+.stewardess{
+
+font-size:120px;
+
+cursor:pointer;
+
+animation:bounce 3s infinite;
+
+}
+
+@keyframes bounce{
+
+50%{
+transform:translateY(-12px);
+}
+
+}
+
+.speech{
+
+background:white;
+
+padding:15px;
+
+border-radius:20px;
+
+box-shadow:
+0 10px 20px rgba(0,0,0,.15);
+
+text-align:center;
+
+}
+
+.cart{
+
+background:white;
+
+padding:15px 25px;
+
+border-radius:20px;
+
+font-size:35px;
+
+box-shadow:
+0 10px 20px rgba(0,0,0,.15);
+
+}
+
+.announcement{
+
+background:#fff;
+
+padding:12px 20px;
+
+border-radius:15px;
+
+box-shadow:
+0 5px 15px rgba(0,0,0,.15);
+
+font-size:14px;
+
+}
+/* 대화창 */
+
+.dialog{
+
+position:fixed;
+
+bottom:20px;
+left:50%;
+
+transform:translateX(-50%);
+
+width:90%;
+max-width:1100px;
+
+background:rgba(255,255,255,.9);
+
+backdrop-filter:blur(12px);
+
+padding:25px;
+
+border-radius:30px;
+
+box-shadow:
+0 10px 30px rgba(0,0,0,.15);
+
+z-index:50;
+
+}
+
+#text{
+
+min-height:140px;
+
+line-height:1.8;
+
+font-size:17px;
+
+white-space:pre-line;
+
+}
+
+.buttons{
+
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+
+margin-top:15px;
+
+}
+
+button{
+
+border:none;
+
+padding:12px 18px;
+
+border-radius:15px;
+
+cursor:pointer;
+
+background:#2d8cff;
+
+color:white;
+
+font-weight:bold;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:translateY(-3px);
+
+background:#006eff;
+
+}
+
+.badge{
+
+position:fixed;
+
+top:80px;
+left:50%;
+
+transform:translateX(-50%);
+
+background:white;
+
+padding:12px 20px;
+
+border-radius:20px;
+
+box-shadow:
+0 5px 15px rgba(0,0,0,.15);
+
+display:none;
+
+z-index:200;
+
+}
+
+/* 음악 버튼 */
+
+.musicBtn{
+
+position:fixed;
+
+top:20px;
+right:20px;
+
+border:none;
+
+padding:12px 20px;
+
+background:#111;
+
+color:white;
+
+border-radius:20px;
+
+cursor:pointer;
+
+z-index:200;
+
+}
+
+/* 모바일 */
+
+@media(max-width:900px){
+
+.skyWindow{
+width:95%;
+height:180px;
+}
+
+.aircraft{
+top:230px;
+}
+
+.stewardess{
+font-size:90px;
+}
+
+.seat{
+font-size:28px;
+}
+
+#text{
+font-size:15px;
+}
+
+}
+
+/* footer */
+
+footer{
+
+position:fixed;
+
+bottom:5px;
+right:10px;
+
+font-size:12px;
+
+opacity:.7;
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+✈️ INA AIRLINES | Flight To Dream
+</div>
+
+<button class="musicBtn" id="musicBtn">
+🎵 음악 켜기
+</button>
+
+<div class="badge" id="badge"></div>
+
+<!-- 대형 창문 -->
+
+<div class="skyWindow">
+
+<div class="sun"></div>
+
+<div class="cloud c1">☁️</div>
+<div class="cloud c2">☁️</div>
+<div class="cloud c3">☁️</div>
+
+<div class="outsidePlane">
+✈️
+</div>
+
+</div>
+
+<!-- 기내 -->
+
+<div class="aircraft">
+
+<!-- 왼쪽 승객 -->
+
+<div class="seats">
+
+<div class="seat">💺🧑</div>
+<div class="seat">💺👩</div>
+<div class="seat">💺👨</div>
+<div class="seat">💺👵</div>
+
+</div>
+
+<!-- 통로 -->
+
+<div class="aisle">
+
+<div
+class="announcement"
+id="announcement">
+
+🔔 서울 → Dream Airport 순항 중
+
+</div>
+
+<div
+class="stewardess"
+id="crew">
+
+👩‍✈️
+
+</div>
+
+<div class="speech">
+
+안녕하세요 😊<br>
+
+저는 승무원 최인아입니다.
+
+</div>
+
+<div class="cart">
+
+🍔 🍕 🍜 ☕ 🥤 🧃
+
+</div>
+
+</div>
+
+<!-- 오른쪽 승객 -->
+
+<div class="seats">
+
+<div class="seat">🧑💺</div>
+<div class="seat">👩💺</div>
+<div class="seat">👨💺</div>
+<div class="seat">👩‍💼💺</div>
+
+</div>
+
+</div>
+
+<!-- 대화창 -->
+
+<div class="dialog">
+
+<div id="text">
+
+🔔 띵동
+
+안녕하세요.
+
+INA AIRLINES에 탑승하신 것을 환영합니다.
+
+저는 승무원 최인아입니다 😊
+
+무엇을 도와드릴까요?
+
+</div>
+
+<div class="buttons">
+
+<button onclick="intro()">🙋 자기소개</button>
+
+<button onclick="food()">🍔 관심사</button>
+
+<button onclick="sleeping()">😴 좋아하는 것</button>
+
+<button onclick="dance()">💃 취미</button>
+
+<button onclick="adventure()">🎢 버킷리스트</button>
+
+<button onclick="dream()">✈️ 꿈</button>
+
+<button onclick="juice()">🧃 음료 주문</button>
+
+</div>
+
+</div>
+
+<footer>
+
+Made with AI & My Imagination ✈️
+
+</footer>
+
+<script>
+
+let clickCount=0;
+
+const text=
+document.getElementById("text");
+
+const badgeBox=
+document.getElementById("badge");
+function showBadge(msg){
+
+badgeBox.innerText=msg;
+
+badgeBox.style.display="block";
+
+setTimeout(()=>{
+
+badgeBox.style.display="none";
+
+},2500);
+
+}
+
+/* 타이핑 */
+
+function typeMessage(message){
+
+text.innerHTML="";
+
+let i=0;
+
+let timer=setInterval(()=>{
+
+text.innerHTML+=message.charAt(i);
+
+i++;
+
+if(i>=message.length){
+
+clearInterval(timer);
+
+}
+
+},18);
+
+}
+
+/* 효과음 */
+
+function beep(freq=500){
+
+let ctx=
+new(
+window.AudioContext||
+window.webkitAudioContext
+)();
+
+let osc=
+ctx.createOscillator();
+
+let gain=
+ctx.createGain();
+
+osc.frequency.value=freq;
+
+osc.connect(gain);
+
+gain.connect(ctx.destination);
+
+osc.start();
+
+gain.gain.exponentialRampToValueAtTime(
+0.0001,
+ctx.currentTime+0.15
+);
+
+osc.stop(
+ctx.currentTime+0.15
+);
+
+}
+
+/* 자기소개 */
+
+function intro(){
+
+beep(500);
+
+typeMessage(`안녕하세요 😊
+
+제 이름은 최인아입니다.
+
+저를 한 단어로 표현하면
+'웃음' 입니다.
+
+주변 사람들에게
+항상 밝고 웃음이 많다는
+이야기를 자주 들어요.
+
+새로운 사람을 만나는 것도 좋아하고
+
+좋은 분위기를 만드는 것도 좋아합니다.
+
+오늘 비행 동안
+저를 조금 더 소개해드릴게요 ✈️`);
+
+showBadge("🙋 자기소개 완료");
+
+}
+
+/* 먹기 */
+
+function food(){
+
+beep(700);
+
+typeMessage(`🍔 기내식 서비스입니다.
+
+사실 저는 먹는 걸 정말 좋아해요.
+
+여행을 가면 관광지보다
+
+맛집 검색을 먼저 하는 편입니다.
+
+새로운 음식을 먹어보는 것도 좋아하고
+
+친구들과 맛있는 음식을 먹으러 가는 것도 좋아해요.
+
+기내식도 절대 놓치지 않습니다 😋`);
+
+showBadge("🍔 Food Service");
+
+}
+
+/* 잠 */
+
+function sleeping(){
+
+beep(300);
+
+document.body.style.background=
+"linear-gradient(180deg,#112244,#000000)";
+
+typeMessage(`😴 제가 가장 좋아하는 것 중 하나는
+
+안 깨고 푹 자기!
+
+주말에 알람 없이
+
+푹 자고 일어나는 순간이
+
+정말 행복합니다.
+
+현재 객실 조명을 살짝 낮춰드릴게요 🌙`);
+
+showBadge("🌙 Sleep Mode");
+
+}
+
+/* 춤 */
+
+function dance(){
+
+beep(900);
+
+document.getElementById("crew")
+.style.transform="rotate(-10deg)";
+
+setTimeout(()=>{
+
+document.getElementById("crew")
+.style.transform="rotate(10deg)";
+
+},300);
+
+typeMessage(`💃 취미는 춤추기입니다.
+
+음악만 나오면
+
+저도 모르게 몸이 움직여요.
+
+♪ ♫ ♪ ♫
+
+즐거운 분위기를 좋아해서
+
+항상 밝게 지내려고 노력합니다 😊`);
+
+showBadge("🎵 Dance Time");
+
+}
+
+/* 번지점프 */
+
+function adventure(){
+
+beep(1000);
+
+typeMessage(`🎢 저의 버킷리스트는
+
+번지점프 하기입니다.
+
+조금 무서울 것 같지만
+
+한 번쯤은 꼭 도전해보고 싶어요.
+
+언젠가 높은 곳에서
+
+시원하게 뛰어내리는 날을 기대하고 있습니다!`);
+
+showBadge("🎢 Adventure");
+
+}
+
+/* 꿈 */
+
+function dream(){
+
+beep(1200);
+
+document.body.style.background=
+"linear-gradient(180deg,#8ed8ff,#eef9ff)";
+
+typeMessage(`✈️ 제 꿈은 승무원입니다.
+
+다양한 사람들을 만나고
+
+좋은 기억을 남겨주는 일을 하고 싶어요.
+
+여러 나라를 여행하며
+
+많은 사람들과 소통하고 싶습니다.
+
+언젠가는
+
+'안녕하세요.
+
+승무원 최인아입니다.'
+
+라고 인사하는 날이 오기를 기대하고 있습니다 😊`);
+
+showBadge("👩‍✈️ Future Cabin Crew");
+
+}
+
+/* 음료 서비스 */
+
+function juice(){
+
+beep(650);
+
+typeMessage(`🧃 음료 서비스입니다.
+
+어떤 음료를 드릴까요?
+
+🍊 오렌지 주스
+
+🍎 사과 주스
+
+☕ 커피
+
+🥤 탄산음료
+
+모두 준비되어 있습니다 😊`);
+
+showBadge("🧃 Drink Service");
+
+}
+
+/* 기내 방송 */
+
+const announcements=[
+
+"🔔 현재 구름 위를 순항 중입니다.",
+
+"☕ 음료 서비스가 진행 중입니다.",
+
+"🍔 기내식이 준비되었습니다.",
+
+"✈️ Dream Airport 방향으로 비행 중입니다.",
+
+"🌅 창문 밖 풍경을 감상해보세요.",
+
+"😊 즐거운 비행 되시길 바랍니다."
+
+];
+
+setInterval(()=>{
+
+document
+.getElementById("announcement")
+.innerText=
+
+announcements[
+Math.floor(
+Math.random()*announcements.length
+)
+];
+
+},6000);
+
+/* 음악 */
+
+let musicOn=false;
+
+document
+.getElementById("musicBtn")
+.addEventListener("click",()=>{
+
+musicOn=!musicOn;
+
+if(musicOn){
+
+beep(440);
+
+showBadge("🎵 기내 음악 ON");
+
+document
+.getElementById("musicBtn")
+.innerText="🎵 음악 끄기";
+
+}else{
+
+showBadge("🔇 음악 OFF");
+
+document
+.getElementById("musicBtn")
+.innerText="🎵 음악 켜기";
+
+}
+
+});
+
+/* 이스터에그 */
+
+document
+.getElementById("crew")
+.addEventListener("click",()=>{
+
+clickCount++;
+
+if(clickCount===10){
+
+beep(1500);
+
+typeMessage(`😂 비밀 대화 발견!
+
+사실 저도 비행기를 타면
+
+창문 한 번 보고
+
+바로 잠들 때가 많아요.
+
+그리고 기내식 나오면
+
+누구보다 빨리 먹을 자신 있습니다 🍔`);
+
+showBadge("🐱 Secret Passenger");
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
